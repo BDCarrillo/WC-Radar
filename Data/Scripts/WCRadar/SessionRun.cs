@@ -35,6 +35,8 @@ namespace WCRadar
                 wcAPi = new WcApi();
                 wcAPi.Load();
                 hudAPI = new HudAPIv2(InitMenu);
+                tagApi = new TagApi();
+                tagApi.Load();
                 if (!wcAPi.IsReady)
                     MyAPIGateway.Utilities.ShowMessage("WC Radar", "no WeaponCore, no radar :/");
                 if (hudAPI == null)

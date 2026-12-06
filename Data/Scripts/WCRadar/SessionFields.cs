@@ -19,6 +19,7 @@ namespace WCRadar
     {
         WcApi wcAPi;
         HudAPIv2 hudAPI;
+        TagApi tagApi;
         internal bool hide = false;
         internal bool client;
         internal static bool isHost = false;
@@ -91,6 +92,8 @@ namespace WCRadar
                     wcAPi.Unload();
                 if (hudAPI != null)
                     hudAPI.Unload();
+                if (tagApi != null)
+                    tagApi.Unload();
 
 
                 MyAPIGateway.Utilities.MessageEnteredSender -= OnMessageEnteredSender;

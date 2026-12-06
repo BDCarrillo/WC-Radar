@@ -1,4 +1,6 @@
 ﻿using ProtoBuf;
+using System.Collections.Generic;
+using VRage;
 using VRage.Game.Components;
 using VRage.Game.Entity;
 using VRageMath;
@@ -15,6 +17,7 @@ namespace WCRadar
             internal bool friendly = false;
             internal string factionTag = "";
             internal int blockCount = 0;
+            internal List<MyTuple<string, MyRelationsBetweenPlayers?, Color?, bool>> tags = null;
         }
         internal class expandedMark
         {
