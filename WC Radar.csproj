@@ -158,6 +158,7 @@
     <Compile Include="Data\Scripts\WCRadar\Draw.cs" />
     <Compile Include="Data\Scripts\WCRadar\SessionEvents.cs" />
     <Compile Include="Data\Scripts\WCRadar\SessionRun.cs" />
+    <Compile Include="Data\Scripts\WCRadar\TagApi.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSHARP.Targets" />
   <ProjectExtensions>

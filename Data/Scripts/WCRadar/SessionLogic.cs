@@ -227,6 +227,7 @@ namespace WCRadar
 
                     contactChar.entity = obj;
                     contactChar.blockCount = int.MaxValue;
+                    contactChar.tags = tagApi.GetTags(obj, character.ControllerInfo.ControllingIdentityId, isThreat);
                     ListCleaned.Add(contactChar);
                     continue;
                 }
@@ -272,10 +273,11 @@ namespace WCRadar
                 if (Settings.Instance.hideUnpowered && noPowerFound)
                     continue;
                 var contact = new ContactInfo();
+                long gridOwner = 0;
 
                 if (gridIMy.BigOwners != null && gridIMy.BigOwners.Count > 0)
                 {
-                    var gridOwner = gridIMy.BigOwners[0];
+                    gridOwner = gridIMy.BigOwners[0];
                     contactFaction = MyAPIGateway.Session.Factions.TryGetPlayerFaction(gridOwner);
                     factionTag = contactFaction != null ? contactFaction.Tag : "NONE";
                     var relation = MyIDModule.GetRelationPlayerPlayer(playerID, gridOwner);
@@ -287,6 +289,7 @@ namespace WCRadar
                 contact.noPower = noPowerFound;
                 contact.factionTag = factionTag;
                 contact.blockCount = gridMy.BlocksCount;
+                contact.tags = tagApi.GetTags(addEnt, gridOwner, isThreat);
                 ListCleaned.Add(contact);
             }
 
