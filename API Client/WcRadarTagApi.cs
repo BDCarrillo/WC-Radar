@@ -11,7 +11,7 @@ namespace WCRadar.Api
     /// <summary>
     /// Client for WC Radar's contact tags. Copy this file into your mod and use it on clients only.
     ///
-    /// A tag is up to 8 characters of text that radar draws before or after a contact's faction tag,
+    /// A tag is a short piece of text that radar draws before or after a contact's faction tag,
     /// for example "UN" in "UN ABC - Ship Name" or "ABC UN - Ship Name". Radar asks each provider about each contact when it
     /// rebuilds its contact lists, about once a second, so providers should be cheap.
     /// If a provider throws, radar removes it for the rest of the session.
