@@ -70,7 +70,8 @@ namespace WCRadar
                         else
                             speedStr = $"{(int)targGrid.LinearVelocity.Length()} m/s";
                         var color = focus ? s.focusColor : rwrDict.ContainsKey(targ.entity) ? s.rwrColor : targ.enemy ? s.enemyColor : s.neutralColor;
-                        info.AppendLine($"<color={color.R}, {color.G}, {color.B}> {(s.rollupShowNum ? name + " - " : "")}{TagMarkup(targ, color)}{(s.rollupShowFac && targ.factionTag != "" ? targ.factionTag + " - " : "")}{targGrid.DisplayName.Truncate(21)} - {distStr} - {speedStr}{(targ.noPower ? " - NO PWR" : "")}");
+                        var faction = FactionLabel(targ, color, s.rollupShowFac);
+                        info.AppendLine($"<color={color.R}, {color.G}, {color.B}> {(s.rollupShowNum ? name + " - " : "")}{(faction != "" ? faction + " - " : "")}{targGrid.DisplayName.Truncate(21)} - {distStr} - {speedStr}{(targ.noPower ? " - NO PWR" : "")}");
                     }
 
                     //Draw the corresponding number

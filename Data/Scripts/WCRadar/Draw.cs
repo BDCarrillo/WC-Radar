@@ -139,8 +139,8 @@ namespace WCRadar
                             {
                                 var distance = Vector3D.Distance(position, controlledGrid.PositionComp.WorldAABB.Center);
                                 var info = new StringBuilder($"<color={rgbColor.R}, {rgbColor.G}, {rgbColor.B}>");
-                                var tags = TagMarkup(contact, rgbColor);
-                                if (showFaction && contact.factionTag.Length > 0 || tags.Length > 0) info.AppendLine($"  {tags}{(showFaction ? contact.factionTag : "")}");
+                                var faction = FactionLabel(contact, rgbColor, showFaction);
+                                if (faction.Length > 0) info.AppendLine($"  {faction}");
                                 if (!Settings.Instance.hideName && parent.DisplayName != null) info.AppendLine($"  {parent.DisplayName.Truncate(21)}");
                                 if (contact.noPower) info.AppendLine($"  No Pwr");
                                 info.AppendLine($"  {(distance > 1000 ? (distance / 1000).ToString("0.0") + " km" : (int)distance + " m")}");

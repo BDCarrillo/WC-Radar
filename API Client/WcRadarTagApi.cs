@@ -11,8 +11,8 @@ namespace WCRadar.Api
     /// <summary>
     /// Client for WC Radar's contact tags. Copy this file into your mod and use it on clients only.
     ///
-    /// A tag is up to 8 characters of text that radar draws in front of a contact's faction tag,
-    /// for example "UN" in "UN ABC - Ship Name". Radar asks each provider about each contact when it
+    /// A tag is up to 8 characters of text that radar draws before or after a contact's faction tag,
+    /// for example "UN" in "UN ABC - Ship Name" or "ABC UN - Ship Name". Radar asks each provider about each contact when it
     /// rebuilds its contact lists, about once a second, so providers should be cheap.
     /// If a provider throws, radar removes it for the rest of the session.
     ///
@@ -20,7 +20,7 @@ namespace WCRadar.Api
     ///   radar.Load(() => radar.RegisterTagProvider("MyMod", MyProvider)); // LoadData or BeforeStart
     ///   radar.Unload();                                                    // UnloadData
     ///
-    ///   MyTuple&lt;string, MyRelationsBetweenPlayers?, Color?&gt; MyProvider(IMyEntity contact, long owner, bool isThreat)
+    ///   MyTuple&lt;string, MyRelationsBetweenPlayers?, Color?, bool&gt; MyProvider(IMyEntity contact, long owner, bool isThreat)
     ///
     /// MyRelationsBetweenPlayers is in VRage.Game.Entity.
     ///
@@ -31,12 +31,13 @@ namespace WCRadar.Api
     /// Return default(...) for no tag. The tag is drawn in the color you return. If that is null, radar
     /// uses the player's own color for the relationship: friendly for Self and Allies, neutral for
     /// Neutral, enemy for Enemies. If both are null, the tag matches the rest of the label.
+    /// The last value puts the tag after the faction tag when true, and before it when false.
     /// </summary>
     public class WcRadarTagApi
     {
         private const long Channel = 2957590632;
         private Action onReady;
-        private Action<string, Func<IMyEntity, long, bool, MyTuple<string, MyRelationsBetweenPlayers?, Color?>>> register;
+        private Action<string, Func<IMyEntity, long, bool, MyTuple<string, MyRelationsBetweenPlayers?, Color?, bool>>> register;
         private Action<string> unregister;
         private readonly List<string> keys = new List<string>();
 
@@ -62,7 +63,7 @@ namespace WCRadar.Api
         }
 
         /// <summary>Registering the same key again replaces the earlier provider.</summary>
-        public void RegisterTagProvider(string key, Func<IMyEntity, long, bool, MyTuple<string, MyRelationsBetweenPlayers?, Color?>> provider)
+        public void RegisterTagProvider(string key, Func<IMyEntity, long, bool, MyTuple<string, MyRelationsBetweenPlayers?, Color?, bool>> provider)
         {
             if (register == null)
                 return;
@@ -83,7 +84,7 @@ namespace WCRadar.Api
             if (api == null)
                 return;
             Delegate d;
-            register = api.TryGetValue("RegisterTagProvider", out d) ? d as Action<string, Func<IMyEntity, long, bool, MyTuple<string, MyRelationsBetweenPlayers?, Color?>>> : null;
+            register = api.TryGetValue("RegisterTagProvider", out d) ? d as Action<string, Func<IMyEntity, long, bool, MyTuple<string, MyRelationsBetweenPlayers?, Color?, bool>>> : null;
             unregister = api.TryGetValue("UnregisterTagProvider", out d) ? d as Action<string> : null;
             if (IsReady)
                 onReady?.Invoke();

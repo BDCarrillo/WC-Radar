@@ -56,13 +56,14 @@ namespace WCRadar
                             {
                                 var topRightScreen = new Vector3D(screenCoords.X + symbolWidth * 0.5, screenCoords.Y + symbolWidth, screenCoords.Z);
                                 var color = focus ? s.focusColor : targ.enemy ? s.enemyColor : s.neutralColor;
+                                var faction = FactionLabel(targ, color, true);
                                 var temp = new expandedMark()
                                 {
                                     topRight = new Vector2D(topRightScreen.X, topRightScreen.Y),
                                     screenCoordsZ = screenCoords.Z,
                                     worldCtr = position,
                                     color = color,
-                                    label = TagMarkup(targ, color) + (targ.factionTag.Length > 0 ? targ.factionTag + " - " : "") + parent.DisplayName.Truncate(21) + (targ.noPower ? " - No Pwr" : ""),
+                                    label = (faction.Length > 0 ? faction + " - " : "") + parent.DisplayName.Truncate(21) + (targ.noPower ? " - No Pwr" : ""),
                                     screenCoordsCtr = new Vector2D(screenCoords.X, screenCoords.Y),
                                     textTopLeft = new Vector2D(topRightScreen.X + 0.05, topRightScreen.Y + 1.05)
                                 };

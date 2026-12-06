@@ -17,7 +17,7 @@ namespace WCRadar
             internal bool friendly = false;
             internal string factionTag = "";
             internal int blockCount = 0;
-            internal List<MyTuple<string, MyRelationsBetweenPlayers?, Color?>> tags = null;
+            internal List<MyTuple<string, MyRelationsBetweenPlayers?, Color?, bool>> tags = null;
         }
         internal class expandedMark
         {
