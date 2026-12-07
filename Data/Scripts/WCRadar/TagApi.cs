@@ -55,7 +55,7 @@ namespace WCRadar
                         continue;
                     if (tags == null)
                         tags = new List<MyTuple<string, MyRelationsBetweenPlayers?, Color?, bool>>();
-                    tag.Item1 = tag.Item1.Replace("<", "").Replace("\n", "").Truncate(8); //Keep it from breaking label markup or layout
+                    tag.Item1 = tag.Item1.Replace("<", "").Replace("\n", ""); //Keep it from breaking label markup or layout
                     tags.Add(tag);
                 }
                 catch (Exception e)
